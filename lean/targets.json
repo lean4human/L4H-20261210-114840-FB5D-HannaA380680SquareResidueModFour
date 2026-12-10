@@ -24,6 +24,30 @@
           "value": "该猜想试图仅凭下标是否为完全平方数，确定生成函数每个正次项系数模 4 的余数。"
         }
       },
+      "review": {
+        "boundary_cases": "Degree zero has coefficient one and lies outside the conjecture. The source gives coefficients four and six at the first square and the first positive nonsquare.",
+        "correspondence": {
+          "conclusion": "The integer whose rational cast is the coefficient satisfies both the biconditional and the implication, under the same positive-index universal binder.",
+          "correspondence": "The degree cutoff omits only zero contributions to the given coefficient. The rational cast uniquely binds the integer used for remainder and divisibility.",
+          "definitions": "Formulas (1) and (2) identify the same generating series. Lean takes the degree coefficient of formula (2) from the rational formal power series.",
+          "hypotheses": "The conjecture ranges over all positive integer indices. The folded expansion uses unit denominators with constant term one and requires no analytic convergence premise.",
+          "reviewer": "site-review-hYzODWGildlj26xXQ6AwEnBTQ8iV_naF99jIjq77cs8",
+          "scope": "The target preserves Hanna’s original conjunction for A380680. The EXAMPLE expansion supplies counterexamples and the pinned Lean theorem negates this exact proposition.",
+          "source_statement": "The second COMMENTS paragraph of OEIS A380680 requires residue two exactly at positive square indices and divisibility by four at positive nonsquare indices."
+        },
+        "dependencies": "The frozen file imports Mathlib.RingTheory.PowerSeries.Inverse and defines a rational formal power-series coefficient. The upstream theorem is for the separate proof submission.",
+        "domains": "The bilateral sum ranges over integer summand indices. The folded sum ranges over positive indices, degrees are natural numbers, and coefficient congruences are over the integers.",
+        "evidence": {
+          "audit_sha256": "d66c00bdce7467c33ca77224bc9cf1a50a42d4aec36a42746622381c836a6085",
+          "owner_pull_request": 1,
+          "proposal_sha256": "944ae31a110dcc5f78e84a20a9c740bc1246fef74f08e6128595d5eae6a01cd4"
+        },
+        "nonvacuity": "There are positive square and nonsquare indices, including one and two. The explicit formal sum defines integral coefficients that the residue clauses can test.",
+        "preparer": "site-publication-d50b0231db82ccd9078a9f202434424a0fa3915a",
+        "reviewer": "site-review-hYzODWGildlj26xXQ6AwEnBTQ8iV_naF99jIjq77cs8",
+        "source_sha256": "036ef05fcf527cb89df186d5caed5007d379e37c75c11ec056c3a92e0d6e13f3",
+        "target_digest": "2e98daef23c58b78659b570b180a9fbd5aa9bc09d3d81e00478452220660200e"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "d50b0231db82ccd9078a9f202434424a0fa3915a",
         "sha256": "036ef05fcf527cb89df186d5caed5007d379e37c75c11ec056c3a92e0d6e13f3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2e98daef23c58b78659b570b180a9fbd5aa9bc09d3d81e00478452220660200e"
     }
   }
