@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The k=0 summand is one. The nonzero indices pair by sign, and the folded sum expands directly at zero.",
+      "clause": "series-definition",
+      "conclusion": "The Lean coefficient uses exactly the numerator, denominator inverse, outer square exponent and factor two of the explicit source formula (2).",
+      "definitions": "Formula (2) is the constant one plus twice the sum whose kth summand has outer degree k squared and the displayed ratio to the kth power.",
+      "dependencies": "Mathlib power-series coefficients and inverses over the rationals represent the operations in the source’s folded formula.",
+      "hypotheses": "The entry explicitly provides sign symmetry and the folded formula. The target imposes no assumption on an unknown series or on the expansion variable.",
+      "nonvacuity": "At every natural degree a definite coefficient exists since the denominators are units and only finitely many indices can contribute.",
+      "quantifiers": "The bilateral index ranges over all integers. The target takes coefficients at natural degrees of the equivalent positive-index folded expression.",
+      "scope_and_credit": "Both displayed forms belong to Hanna’s entry. Lean directly encodes formula (2), which the source gives as a definition of the coefficients.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree zero the interval is empty and the coefficient is one. Included indices whose squares exceed m contribute zero.",
+      "clause": "finite-coefficient",
+      "conclusion": "If a summand index exceeds m, its square exceeds m, and the outer monomial makes the degree-m contribution zero.",
+      "definitions": "The expansion is formal at zero. The denominator has constant coefficient one, and its inverse has no negative powers.",
+      "dependencies": "The finite interval and formal power-series inverse implement the coefficientwise finiteness of Hanna’s expression.",
+      "hypotheses": "The constant term condition follows from k being positive in the folded expression. No analytic convergence hypothesis is needed.",
+      "nonvacuity": "The cutoff defines a coefficient for every degree, including the first positive degree, and the conjecture ranges over arbitrarily large degrees.",
+      "quantifiers": "At each natural degree m the finite set ranges over natural summand indices from one through m, inclusive.",
+      "scope_and_credit": "The degree cutoff is a representation of the coefficient in the source definition, with the original universal quantifier preserved.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The degree-zero coefficient is defined and lies outside the conjecture. Negative indices belong to the bilateral sum defining the series.",
+      "clause": "positive-indices",
+      "conclusion": "Both residue requirements hold at all eligible indices for the same coefficient, as the universal binder precedes the entire body.",
+      "definitions": "The index is a degree of the generating series. Natural degrees satisfying 0 < n coincide with the source’s positive integer indices.",
+      "dependencies": "The guard uses strict natural-number order, and the coefficient definition is applied to the same index n.",
+      "hypotheses": "Positivity is the only antecedent at the outer binder. Both the coefficient binding and the congruence clauses are in its conclusion.",
+      "nonvacuity": "There are eligible degrees on both sides of the square split, such as the square at one and the nonsquare at two.",
+      "quantifiers": "The source quantifies over every positive integer n. Lean uses a universal natural n followed by the guard 0 < n.",
+      "scope_and_credit": "This range comes from the second COMMENTS paragraph of OEIS A380680 and includes arbitrarily large positive indices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The initial source coefficients are compatible with the integer interpretation. The degree-zero term is integral and is outside the positivity guard.",
+      "clause": "integer-coefficient",
+      "conclusion": "Injectivity of the integer-to-rational cast fixes the integer uniquely, so the operations apply to the coefficient specified by the source.",
+      "definitions": "The folded summands have integer numerator coefficients and a denominator with integral coefficients and constant term one. The inverse has integral coefficients by the coefficient recursion.",
+      "dependencies": "The coefficient is computed in a rational formal power series and cast equality connects that coefficient to integer arithmetic.",
+      "hypotheses": "The existence and cast equality of the integer belong to the conclusion and so cannot make the conjecture vacuous at any index.",
+      "nonvacuity": "The unit denominator justifies an integer representation of every positive-degree coefficient, and the proposed residues impose further conditions.",
+      "quantifiers": "For each eligible index the target requires an integer whose rational cast equals the computed coefficient and serves both residue clauses.",
+      "scope_and_credit": "The binding makes explicit the integer coefficient interpretation of Hanna’s entry and preserves both original residue requirements.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=1 the source gives 4, falsifying the square-to-residue direction. At n=2 it gives 6, falsifying the residue-to-square direction.",
+      "clause": "residue-two-iff-square",
+      "conclusion": "Residue two implies a square index, and every square index requires residue two. The Lean biconditional retains both directions.",
+      "definitions": "The remainder uses the positive integer modulus four and residue two. The square predicate is existence of a natural square root.",
+      "dependencies": "The square predicate applies to the index n, and the remainder applies to z fixed by the cast equality.",
+      "hypotheses": "Both directions have their own local antecedents. The outer binder covers square and nonsquare indices alike.",
+      "nonvacuity": "The square and nonsquare branches have positive representatives. At the indicated coefficient values the two directions can be tested.",
+      "quantifiers": "The biconditional holds under the positive-index universal binder and concerns the same integer coefficient used in the other clause.",
+      "scope_and_credit": "This is Hanna’s original square criterion. TrureTuring’s fixed refutation uses the square index one to negate the complete target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At positive square indices the antecedent is false. The positive nonsquare index two has source coefficient six and fails divisibility.",
+      "clause": "nonsquare-divisibility",
+      "conclusion": "The Lean arrow runs from nonsquareness to divisibility by four, and four appears as the divisor in the integer relation.",
+      "definitions": "The antecedent is the negation of the natural-square predicate. The conclusion is integer divisibility of the coefficient by four.",
+      "dependencies": "The divisibility relation is over integers and takes the same coefficient witness defined by the cast equality.",
+      "hypotheses": "Nonsquareness is the local antecedent of this clause. The outer universal target covers all positive natural degrees.",
+      "nonvacuity": "Two is a positive nonsquare, so the antecedent occurs in the domain. Divisibility is an additional requirement alongside the biconditional.",
+      "quantifiers": "The implication is required at every positive index and uses the same uniquely determined coefficient as the biconditional.",
+      "scope_and_credit": "Hanna states this as the second clause in the same COMMENTS sentence. The source value at two refutes this clause separately.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "944ae31a110dcc5f78e84a20a9c740bc1246fef74f08e6128595d5eae6a01cd4",
+  "repository": "lean4human/L4H-20261210-114840-FB5D-HannaA380680SquareResidueModFour",
+  "reviewer_operation": "site-review-hYzODWGildlj26xXQ6AwEnBTQ8iV_naF99jIjq77cs8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README gives the sign symmetry, formulas (1) and (2), the formal expansion convention and both clauses of the complete positive-index conjecture in COMMENTS. Lean defines the folded coefficient by a coefficientwise finite sum, makes the integer coefficient binding explicit, and retains both directions of the square criterion and the nonsquare divisibility clause. The EXAMPLE values at indices one and two establish the written refutation. The separate twice-square candidate and the A380060 implicit generating series have their own source coordinates.",
+  "source_digest": "036ef05fcf527cb89df186d5caed5007d379e37c75c11ec056c3a92e0d6e13f3",
+  "target_id": "proposition"
+}

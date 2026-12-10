@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "\\begin{aligned}\nA(x)=\\sum_{n\\ge 0}a(n)x^n\n&=\\sum_{k\\in\\mathbb Z}x^{k^2}\\frac{(2-x^k)^k}{(1-2x^k)^k}\\\\\n&=1+2\\sum_{k\\ge 1}x^{k^2}\\frac{(2-x^k)^k}{(1-2x^k)^k}.\n\\end{aligned}",
+      "id": "series-definition",
+      "lean_fragment": "coeff m (1 + 2 * ∑ n ∈ Finset.Icc 1 m,\n    (X : ℚ⟦X⟧) ^ (n ^ 2) * (2 - X ^ n) ^ n * ((1 - 2 * X ^ n) ^ n)⁻¹)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The series is expanded formally at $x=0$ using the folded expression. For $k\\ge 1$ the denominator has constant coefficient $1$, and the factor $x^{k^2}$ makes each degree depend on finitely many summands.",
+      "id": "finite-coefficient",
+      "lean_fragment": "coeff m (1 + 2 * ∑ n ∈ Finset.Icc 1 m,\n    (X : ℚ⟦X⟧) ^ (n ^ 2) * (2 - X ^ n) ^ n * ((1 - 2 * X ^ n) ^ n)⁻¹)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does Hanna’s conjecture hold for every positive integer $n$?",
+      "id": "positive-indices",
+      "lean_fragment": "∀ n : ℕ, 0 < n → ∃ z : ℤ, (z : ℚ) = hannaA380680Coefficient n ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The congruences are over the integers. The Lean target asks for an integer whose rational cast equals the coefficient and requires both congruence clauses for that integer.",
+      "id": "integer-coefficient",
+      "lean_fragment": "∀ n : ℕ, 0 < n → ∃ z : ℤ, (z : ℚ) = hannaA380680Coefficient n ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n)\\equiv 2\\pmod 4 \\quad\\Longleftrightarrow\\quad n\\text{ is a square},",
+      "id": "residue-two-iff-square",
+      "lean_fragment": "((z % 4 = 2 ↔ IsSquare n) ∧ (¬ IsSquare n → (4 : ℤ) ∣ z))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "n\\text{ is not a square}\\quad\\Longrightarrow\\quad 4\\mid a(n).",
+      "id": "nonsquare-divisibility",
+      "lean_fragment": "((z % 4 = 2 ↔ IsSquare n) ∧ (¬ IsSquare n → (4 : ℤ) ∣ z))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-d50b0231db82ccd9078a9f202434424a0fa3915a",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target defines each coefficient of formula (2) and retains both congruence clauses. The fixed formal refutation of their conjunction is available for a separate proof submission.",
+      "credit": "Paul D. Hanna authored the OEIS entry dated 6 February 2025. COMMENTS records the conjecture and EXAMPLE gives the counterexamples. TrureTuring contributors supplied the pinned Lean refutation.",
+      "motivation": "The entry proposes a residue pattern for every positive-index coefficient of an explicit generating series. Its initial coefficients already supply counterexamples.",
+      "statement": "Let $a(n)$ be the coefficient of $x^n$ in the generating series of OEIS A380680. The terms at $k$ and $-k$ agree and the term at $k=0$ is $1$, giving the two forms in the entry.\n\n$$\n\\begin{aligned}\nA(x)=\\sum_{n\\ge 0}a(n)x^n\n&=\\sum_{k\\in\\mathbb Z}x^{k^2}\\frac{(2-x^k)^k}{(1-2x^k)^k}\\\\\n&=1+2\\sum_{k\\ge 1}x^{k^2}\\frac{(2-x^k)^k}{(1-2x^k)^k}.\n\\end{aligned}\n$$\n\nDoes Hanna’s conjecture hold for every positive integer $n$?\n\n$$\na(n)\\equiv 2\\pmod 4 \\quad\\Longleftrightarrow\\quad n\\text{ is a square},\n\\qquad\nn\\text{ is not a square}\\quad\\Longrightarrow\\quad 4\\mid a(n).\n$$",
+      "title": "Hanna’s square-residue conjecture for OEIS A380680"
+    },
+    "zh": {
+      "contribution": "冻结目标用公式 (2) 定义每个系数，并保留猜想的两项要求。两项要求合取后的完整命题已有固定版本的 Lean 否证，可单独提交验证。",
+      "credit": "Paul D. Hanna 在署期 2025 年 2 月 6 日的 OEIS 条目中记录该猜想，原条目 EXAMPLE 列出了反例所用的系数。固定提交的 Lean 否证由 TrureTuring 贡献者完成。",
+      "motivation": "条目对显式生成函数的每个正下标系数提出模四余数规律，原文列出的初始系数已给出反例。",
+      "statement": "设 $a(n)$ 为 OEIS A380680 的生成函数中 $x^n$ 的系数。指标为 $k$ 与 $-k$ 的求和项相等，且 $k=0$ 的项为 $1$，得到原条目所列的两个等价形式。\n\n$$\n\\begin{aligned}\nA(x)=\\sum_{n\\ge 0}a(n)x^n\n&=\\sum_{k\\in\\mathbb Z}x^{k^2}\\frac{(2-x^k)^k}{(1-2x^k)^k}\\\\\n&=1+2\\sum_{k\\ge 1}x^{k^2}\\frac{(2-x^k)^k}{(1-2x^k)^k}.\n\\end{aligned}\n$$\n\n对每个正整数 $n$，Hanna 的以下猜想是否成立？\n\n$$\na(n)\\equiv 2\\pmod 4 \\quad\\Longleftrightarrow\\quad n\\text{ 是完全平方数},\n\\qquad\nn\\text{ 不是完全平方数}\\quad\\Longrightarrow\\quad 4\\mid a(n).\n$$",
+      "title": "Hanna 关于 OEIS A380680 系数模 4 的方数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-114840-FB5D-HannaA380680SquareResidueModFour",
+  "review_scope": {
+    "boundary_cases": "Degree zero has coefficient one and lies outside the conjecture. The source gives coefficients four and six at the first square and the first positive nonsquare.",
+    "correspondence": {
+      "conclusion": "The integer whose rational cast is the coefficient satisfies both the biconditional and the implication, under the same positive-index universal binder.",
+      "correspondence": "The degree cutoff omits only zero contributions to the given coefficient. The rational cast uniquely binds the integer used for remainder and divisibility.",
+      "definitions": "Formulas (1) and (2) identify the same generating series. Lean takes the degree coefficient of formula (2) from the rational formal power series.",
+      "hypotheses": "The conjecture ranges over all positive integer indices. The folded expansion uses unit denominators with constant term one and requires no analytic convergence premise.",
+      "reviewer": "site-review-hYzODWGildlj26xXQ6AwEnBTQ8iV_naF99jIjq77cs8",
+      "scope": "The target preserves Hanna’s original conjunction for A380680. The EXAMPLE expansion supplies counterexamples and the pinned Lean theorem negates this exact proposition.",
+      "source_statement": "The second COMMENTS paragraph of OEIS A380680 requires residue two exactly at positive square indices and divisibility by four at positive nonsquare indices."
+    },
+    "dependencies": "The frozen file imports Mathlib.RingTheory.PowerSeries.Inverse and defines a rational formal power-series coefficient. The upstream theorem is for the separate proof submission.",
+    "domains": "The bilateral sum ranges over integer summand indices. The folded sum ranges over positive indices, degrees are natural numbers, and coefficient congruences are over the integers.",
+    "nonvacuity": "There are positive square and nonsquare indices, including one and two. The explicit formal sum defines integral coefficients that the residue clauses can test.",
+    "preparer": "site-publication-d50b0231db82ccd9078a9f202434424a0fa3915a",
+    "reviewer": "site-review-hYzODWGildlj26xXQ6AwEnBTQ8iV_naF99jIjq77cs8",
+    "source_sha256": "036ef05fcf527cb89df186d5caed5007d379e37c75c11ec056c3a92e0d6e13f3",
+    "target_digest": "2e98daef23c58b78659b570b180a9fbd5aa9bc09d3d81e00478452220660200e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "COMMENTS, second comment, “Conjecture: for n > 0, a(n) == 2 (mod 4) iff n is a square, and a(n) is divisible by 4 when n is nonsquare.” The preceding comment identifies the symmetry under sign reversal. FORMULA (1) and (2) give the bilateral and folded series.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna states the conjecture in COMMENTS. The same entry lists $a(1)=4$ and $a(2)=6$ in EXAMPLE. The first value violates the required residue at a square and the second violates the required divisibility at a nonsquare. TrureTuring’s cited Lean theorem refutes the full conjecture using the square index $1$.",
+    "revision": "d50b0231db82ccd9078a9f202434424a0fa3915a",
+    "sha256": "036ef05fcf527cb89df186d5caed5007d379e37c75c11ec056c3a92e0d6e13f3"
+  },
+  "source_digest": "036ef05fcf527cb89df186d5caed5007d379e37c75c11ec056c3a92e0d6e13f3",
+  "sources": {
+    "README.md": {
+      "sha256": "036ef05fcf527cb89df186d5caed5007d379e37c75c11ec056c3a92e0d6e13f3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Inverse\n\nopen PowerSeries\n\n/-- Degree-m coefficient of OEIS A380680, using formula (2).\nA summand indexed by n > m starts in degree n² and cannot contribute. -/\nnoncomputable def hannaA380680Coefficient (m : ℕ) : ℚ :=\n  coeff m (1 + 2 * ∑ n ∈ Finset.Icc 1 m,\n    (X : ℚ⟦X⟧) ^ (n ^ 2) * (2 - X ^ n) ^ n * ((1 - 2 * X ^ n) ^ n)⁻¹)\n\n/-- Hanna's original pair of congruence requirements for positive indices. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n → ∃ z : ℤ, (z : ℚ) = hannaA380680Coefficient n ∧\n    ((z % 4 = 2 ↔ IsSquare n) ∧ (¬ IsSquare n → (4 : ℤ) ∣ z))\n",
+    "state": "preparing",
+    "target_digest": "2e98daef23c58b78659b570b180a9fbd5aa9bc09d3d81e00478452220660200e"
+  },
+  "target_id": "proposition"
+}
