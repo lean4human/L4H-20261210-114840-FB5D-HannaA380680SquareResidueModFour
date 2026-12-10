@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-114840-FB5D-HannaA380680SquareResidueModFour",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Let $a(n)$ be the coefficient of $x^n$ in the generating series of OEIS A380680. The terms at $k$ and $-k$ agree and the term at $k=0$ is $1$, giving the two forms in the entry.\n\n$$\n\\begin{aligned}\nA(x)=\\sum_{n\\ge 0}a(n)x^n\n&=\\sum_{k\\in\\mathbb Z}x^{k^2}\\frac{(2-x^k)^k}{(1-2x^k)^k}\\\\\n&=1+2\\sum_{k\\ge 1}x^{k^2}\\frac{(2-x^k)^k}{(1-2x^k)^k}.\n\\end{aligned}\n$$\n\nDoes Hanna’s conjecture hold for every positive integer $n$?\n\n$$\na(n)\\equiv 2\\pmod 4 \\quad\\Longleftrightarrow\\quad n\\text{ is a square},\n\\qquad\nn\\text{ is not a square}\\quad\\Longrightarrow\\quad 4\\mid a(n).\n$$",
+          "title": "Hanna’s square-residue conjecture for OEIS A380680",
+          "value": "The conjecture predicts the residue modulo four of every positive-index coefficient from whether its index is a square."
+        },
+        "zh": {
+          "statement": "设 $a(n)$ 为 OEIS A380680 的生成函数中 $x^n$ 的系数。指标为 $k$ 与 $-k$ 的求和项相等，且 $k=0$ 的项为 $1$，得到原条目所列的两个等价形式。\n\n$$\n\\begin{aligned}\nA(x)=\\sum_{n\\ge 0}a(n)x^n\n&=\\sum_{k\\in\\mathbb Z}x^{k^2}\\frac{(2-x^k)^k}{(1-2x^k)^k}\\\\\n&=1+2\\sum_{k\\ge 1}x^{k^2}\\frac{(2-x^k)^k}{(1-2x^k)^k}.\n\\end{aligned}\n$$\n\n对每个正整数 $n$，Hanna 的以下猜想是否成立？\n\n$$\na(n)\\equiv 2\\pmod 4 \\quad\\Longleftrightarrow\\quad n\\text{ 是完全平方数},\n\\qquad\nn\\text{ 不是完全平方数}\\quad\\Longrightarrow\\quad 4\\mid a(n).\n$$",
+          "title": "Hanna 关于 OEIS A380680 系数模 4 的方数猜想",
+          "value": "该猜想试图仅凭下标是否为完全平方数，确定生成函数每个正次项系数模 4 的余数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "COMMENTS, second comment, “Conjecture: for n > 0, a(n) == 2 (mod 4) iff n is a square, and a(n) is divisible by 4 when n is nonsquare.” The preceding comment identifies the symmetry under sign reversal. FORMULA (1) and (2) give the bilateral and folded series.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna states the conjecture in COMMENTS. The same entry lists $a(1)=4$ and $a(2)=6$ in EXAMPLE. The first value violates the required residue at a square and the second violates the required divisibility at a nonsquare. TrureTuring’s cited Lean theorem refutes the full conjecture using the square index $1$.",
+        "revision": "d50b0231db82ccd9078a9f202434424a0fa3915a",
+        "sha256": "036ef05fcf527cb89df186d5caed5007d379e37c75c11ec056c3a92e0d6e13f3"
+      },
+      "state": "preparing",
+      "target_digest": "2e98daef23c58b78659b570b180a9fbd5aa9bc09d3d81e00478452220660200e"
+    }
+  }
 }
